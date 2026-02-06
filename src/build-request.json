@@ -1,0 +1,175 @@
+{
+  "kind": "build_request",
+  "title": "Om Steel Fabrication and Facade business website with services, contact info, and uploadable work gallery",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive marketing website for the business name \"Om Steel Fabrication and Facade\" with the tagline \"Since 1985\" and an overview section stating the company specializes in exterior designing and architectural works.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website for me where i can also upload photos of my work ... Om steel fabrication and facade \nSince 1985\n\nspecialize in exterior designing and architectural works"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage renders business name \"Om Steel Fabrication and Facade\" and \"Since 1985\" prominently",
+        "Website includes a readable overview section mentioning exterior designing and architectural works",
+        "Layout is responsive and usable on mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a Services section that lists the provided services: ACP Cladding, HPL Cladding, Exterior Elevation Designing, Pergola Designing & Fabrication, and Steel & MS fabrication work including Gates, Grills, Railings, Rolling Shutters, Metro Sheets, Fiber Sheds, PVD coating, CNC design, and Deco coating.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "ACP Cladding\nHPL Cladding\nExterior Elevation Designing\nPergola Designing & Fabrication\nall types of Steel & MS fabrication work, including:\n* Gates\n* Grills\n* Railings\n* Rolling Shutters\n* Metro Sheets\n* Fiber Sheds\n* Pvd coating\n* Cnc design\n* Deco coating"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed services appear on the site in English and are easy to scan (grouped/bulleted/cards acceptable)",
+        "Services section is reachable from the main navigation (or clearly visible on the homepage)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a Contact section/page containing: contact name \"Shashi Gupta\", phone number \"8810306329\", and address \"C-209, Double Storey, Tagore Garden Extn, Near Gaonwala Chowk, New Delhi – 110027\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Shashi Gupta\n📞 8810306329\n📍 C-209, Double Storey\nTagore Garden Extn\nNear Gaonwala Chowk\nNew Delhi – 110027"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact section/page displays the exact provided name, phone number, and full address in English",
+        "Phone number is clickable (tel: link) on supported devices",
+        "Contact info is accessible from the main navigation or footer"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a public Portfolio/Gallery section that displays uploaded work photos in a responsive grid, with the ability to open a larger view of an image.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website for me where i can also upload photos of my work"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gallery page/section loads images from the backend and shows them in a responsive grid",
+        "Clicking/tapping an image opens a larger view (modal/lightbox or dedicated view)",
+        "If no photos exist, the gallery shows a clear empty-state message in English"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Provide a protected owner-only photo upload interface that allows adding photos of completed work to the gallery, and restrict upload/delete actions to an admin allowlist (by Internet Identity principal).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "where i can also upload photos of my work"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is an admin-only UI to upload a new photo to the gallery",
+        "Backend rejects upload/delete attempts from non-admin principals",
+        "Admin allowlist is configurable in backend code (initially include a placeholder principal to be replaced by the owner)",
+        "After a successful upload, the new photo appears in the public gallery without requiring a redeploy"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Store gallery photo data in the Motoko canister with appropriate limits and basic metadata (at minimum: id, contentType, createdAt), and expose query/call methods to list and fetch photos needed by the frontend.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "upload photos of my work"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides methods to (1) list photo metadata for gallery display and (2) fetch photo bytes by id",
+        "Backend enforces reasonable maximum upload size and returns clear error messages on violation",
+        "Backend data persists across canister upgrades using stable storage patterns (no migration file unless needed later)"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a coherent, premium visual theme suitable for a steel fabrication/exterior design business (not using blue/purple as primary colors), including consistent typography, spacing, and a distinct hero section design.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme is consistent across all sections/pages (colors, typography, components)",
+        "Primary palette does not rely on blue/purple as the main brand colors",
+        "Hero section looks intentional and professional (headline + supporting text + call-to-action such as “Call Now” or “View Gallery”)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate and include required static brand images as frontend assets and use them in the UI (served from frontend/public/assets/generated).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI",
+        "Site displays the logo in the header and uses the hero banner in the hero section"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them from app code instead.",
+    "Use Internet Identity for any authentication/protection needed for the upload interface."
+  ],
+  "nonGoals": [
+    "Do not add third-party authentication providers (only Internet Identity).",
+    "Do not add external databases or external file storage.",
+    "Do not implement real-time chat, push notifications, or email/SMS integrations.",
+    "Do not build an e-commerce/online payment flow."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal industrial wordmark logo in black/charcoal with an accent color (om-steel-logo.dim_512x512.png)",
+      "Wide hero banner featuring an abstract steel/architecture texture with space for text overlay, dark/neutral palette (om-steel-hero.dim_1600x600.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Prefer English for all user-facing text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

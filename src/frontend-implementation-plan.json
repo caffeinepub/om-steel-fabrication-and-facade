@@ -1,0 +1,183 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Om Steel Fabrication and Facade marketing site with gallery + owner uploads (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive homepage with business name, tagline, and overview of exterior designing and architectural works.",
+      "acceptanceCriteria": [
+        "Homepage renders business name \"Om Steel Fabrication and Facade\" and \"Since 1985\" prominently",
+        "Website includes a readable overview section mentioning exterior designing and architectural works",
+        "Layout is responsive and usable on mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main marketing page layout (header/nav + sections) rendering the business name \"Om Steel Fabrication and Facade\", tagline \"Since 1985\", and an overview paragraph mentioning exterior designing and architectural works; ensure responsive section spacing and typography."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the new App component and required global styles without changing authentication provider wiring; keep marketing content accessible without login."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global Tailwind base/components/utilities imports and a small set of global defaults (typography, background) to support a responsive marketing layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add a Services section listing all provided services in a scannable format and link it from main navigation.",
+      "acceptanceCriteria": [
+        "All listed services appear on the site in English and are easy to scan (grouped/bulleted/cards acceptable)",
+        "Services section is reachable from the main navigation (or clearly visible on the homepage)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a Services section (cards/lists) that includes: ACP Cladding, HPL Cladding, Exterior Elevation Designing, Pergola Designing & Fabrication, and Steel & MS fabrication work including Gates, Grills, Railings, Rolling Shutters, Metro Sheets, Fiber Sheds, PVD coating, CNC design, and Deco coating; wire header navigation anchor to the Services section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a Contact section/page with provided name, clickable phone, and full address accessible from navigation/footer.",
+      "acceptanceCriteria": [
+        "Contact section/page displays the exact provided name, phone number, and full address in English",
+        "Phone number is clickable (tel: link) on supported devices",
+        "Contact info is accessible from the main navigation or footer"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a Contact section containing contact name \"Shashi Gupta\", a clickable phone link for \"8810306329\", and the full address \"C-209, Double Storey, Tagore Garden Extn, Near Gaonwala Chowk, New Delhi – 110027\"; wire navigation and footer links to this section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement a public Portfolio/Gallery section that loads photos from the backend, shows a responsive grid, and supports a larger image view.",
+      "acceptanceCriteria": [
+        "Gallery page/section loads images from the backend and shows them in a responsive grid",
+        "Clicking/tapping an image opens a larger view (modal/lightbox or dedicated view)",
+        "If no photos exist, the gallery shows a clear empty-state message in English"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePhotos.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching the gallery photo list and individual photo metadata via the backend actor (e.g., getAllPhotos/getPhoto), returning UI-friendly loading/error states."
+        },
+        {
+          "path": "frontend/src/components/GalleryGrid.tsx",
+          "operation": "create",
+          "description": "Create a responsive gallery grid component that renders images using the blob-storage capability (use PhotoMeta.blob.getDirectURL() for display). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ImageLightbox.tsx",
+          "operation": "create",
+          "description": "Create a modal/lightbox component to show a larger view of a clicked gallery image with accessible controls (close button, backdrop click/escape)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a Portfolio/Gallery section that uses the usePhotos hook and GalleryGrid; show an English empty state when there are no photos; wire navigation anchor to this section and connect image click to ImageLightbox."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Provide an owner-only upload interface protected by Internet Identity and backend admin checks; allow uploading and deleting gallery photos.",
+      "acceptanceCriteria": [
+        "There is an admin-only UI to upload a new photo to the gallery",
+        "Backend rejects upload/delete attempts from non-admin principals",
+        "Admin allowlist is configurable in backend code (initially include a placeholder principal to be replaced by the owner)",
+        "After a successful upload, the new photo appears in the public gallery without requiring a redeploy"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdmin.ts",
+          "operation": "create",
+          "description": "Create hooks to determine whether the current user is authenticated and an admin (using Internet Identity + backend isCallerAdmin/getCallerUserRole), and to surface authorization errors cleanly. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminGate.tsx",
+          "operation": "create",
+          "description": "Create an admin-only wrapper that renders children when admin, otherwise shows an Access Denied message with a login button; integrate Internet Identity login/logout. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PhotoUploader.tsx",
+          "operation": "create",
+          "description": "Create an upload UI (file picker + progress + submit) that converts selected image bytes into an ExternalBlob (blob-storage) and calls backend savePhoto; show clear English validation messages (file type/size) and upload status. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminPhotoManager.tsx",
+          "operation": "create",
+          "description": "Create an admin management UI to list current photos (using existing gallery list hook) with delete controls calling backend deletePhoto; handle and display authorization failures gracefully (English)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add an \"Owner\"/\"Admin\" entry point (e.g., button in footer or header) that reveals the admin upload/management area guarded by AdminGate; on successful upload/delete, invalidate/refetch the gallery query so the public gallery updates without redeploy."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a coherent premium industrial theme (non-blue/purple primary), consistent typography/spacing, and a professional hero with CTA.",
+      "acceptanceCriteria": [
+        "Theme is consistent across all sections/pages (colors, typography, components)",
+        "Primary palette does not rely on blue/purple as the main brand colors",
+        "Hero section looks intentional and professional (headline + supporting text + call-to-action such as “Call Now” or “View Gallery”)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define a premium dark/neutral industrial design system using CSS variables/Tailwind tokens (charcoal/graphite primary with warm accent such as amber/copper), plus consistent base typography and section spacing; avoid blue/purple as primary brand colors."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens if needed to support the chosen industrial palette and typography scale while keeping existing shadcn token structure."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement a distinct hero section (headline, supporting copy, and CTAs like “Call Now” and “View Gallery”) using the global theme styles; ensure responsive layout and consistent component styling across sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Include generated logo and hero banner static assets and use them in the header and hero section UI.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI",
+        "Site displays the logo in the header and uses the hero banner in the hero section"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/om-steel-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated minimal industrial wordmark logo asset to the project at the specified path."
+        },
+        {
+          "path": "frontend/public/assets/generated/om-steel-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated wide hero banner asset to the project at the specified path."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the generated brand assets into the UI: display the logo from frontend/public/assets/generated/om-steel-logo.dim_512x512.png in the header, and use frontend/public/assets/generated/om-steel-hero.dim_1600x600.png as the hero section background/featured image."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-marketing-website-for-the-business-name-om-steel-fabrication-and-facade-with-the-tagline-since-1985-and-an-overview-section-stating-the-company-specializes-in-exterior-designing-and-architectural-works",
+      "featureTitle": "Create a responsive marketing website for the business name \"Om Steel Fabrication and Facade\" with the tagline \"Since 1985\" and an overview section stating the company specializes in exterior designing and architectural works.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-services-section-that-lists-the-provided-services-acp-cladding-hpl-cladding-exterior-elevation-designing-pergola-designing-fabrication-and-steel-ms-fabrication-work-including-gates-grills-railings-rolling-shutters-metro-sheets-fiber-sheds-pvd-coating-cnc-design-and-deco-coating",
+      "featureTitle": "Add a Services section that lists the provided services: ACP Cladding, HPL Cladding, Exterior Elevation Designing, Pergola Designing & Fabrication, and Steel & MS fabrication work including Gates, Grills, Railings, Rolling Shutters, Metro Sheets, Fiber Sheds, PVD coating, CNC design, and Deco coating.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-contact-section-page-containing-contact-name-shashi-gupta-phone-number-8810306329-and-address-c-209-double-storey-tagore-garden-extn-near-gaonwala-chowk-new-delhi-110027",
+      "featureTitle": "Add a Contact section/page containing: contact name \"Shashi Gupta\", phone number \"8810306329\", and address \"C-209, Double Storey, Tagore Garden Extn, Near Gaonwala Chowk, New Delhi – 110027\".",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-public-portfolio-gallery-section-that-displays-uploaded-work-photos-in-a-responsive-grid-with-the-ability-to-open-a-larger-view-of-an-image",
+      "featureTitle": "Implement a public Portfolio/Gallery section that displays uploaded work photos in a responsive grid, with the ability to open a larger view of an image.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GalleryGrid.tsx",
+        "frontend/src/components/ImageLightbox.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-protected-owner-only-photo-upload-interface-that-allows-adding-photos-of-completed-work-to-the-gallery-and-restrict-upload-delete-actions-to-an-admin-allowlist-by-internet-identity-principal",
+      "featureTitle": "Provide a protected owner-only photo upload interface that allows adding photos of completed work to the gallery, and restrict upload/delete actions to an admin allowlist (by Internet Identity principal).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AdminPhotoManager.tsx",
+        "frontend/src/components/PhotoUploader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-premium-visual-theme-suitable-for-a-steel-fabrication-exterior-design-business-not-using-blue-purple-as-primary-colors-including-consistent-typography-spacing-and-a-distinct-hero-section-design",
+      "featureTitle": "Apply a coherent, premium visual theme suitable for a steel fabrication/exterior design business (not using blue/purple as primary colors), including consistent typography, spacing, and a distinct hero section design.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-brand-images-as-frontend-assets-and-use-them-in-the-ui-served-from-frontend-public-assets-generated",
+      "featureTitle": "Generate and include required static brand images as frontend assets and use them in the UI (served from frontend/public/assets/generated).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

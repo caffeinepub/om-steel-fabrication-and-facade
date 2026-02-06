@@ -1,0 +1,116 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T07:06:59.766Z",
+  "summary": "Diff adds a new Motoko backend actor with photo save/delete/list APIs and a React frontend with Internet Identity login, an admin photo manager/uploader, a gallery grid with lightbox, and an industrial-themed Tailwind palette. Several BuildRequest requirements are not evidenced or are partially implemented (notably exact business name display, backend stable storage/limits/byte-fetch APIs, and inclusion of generated static image assets). The diff also introduces extra features (user profiles and secret-token-based access control init) not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Homepage renders business name \"Om Steel Fabrication and Facade\" prominently (with tagline \"Since 1985\") and includes an overview section mentioning exterior designing and architectural works.",
+      "reason": "The header text shown uses \"Om Steel Fabrication\" (missing \"and Facade\"), and the required overview section text is not visible in the provided diff excerpt.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Services section lists all specified services (ACP Cladding, HPL Cladding, Exterior Elevation Designing, Pergola Designing & Fabrication, and the detailed Steel & MS fabrication items) and is reachable from main navigation or clearly visible.",
+      "reason": "Navigation includes a \"Services\" anchor, but the actual services content/list is not shown in the truncated App.tsx excerpt, so implementation cannot be verified from the diff summary.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Contact section/page displays exact contact name \"Shashi Gupta\", phone \"8810306329\" (clickable tel link), and the full provided address, accessible from navigation or footer.",
+      "reason": "Navigation includes a \"Contact\" anchor, but the required exact contact details and tel: link are not visible in the provided excerpt.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Public gallery displays uploaded photos from backend in a responsive grid; clicking opens larger view; clear empty-state when no photos exist.",
+      "reason": "Gallery grid and lightbox components exist, but the public empty-state behavior is not evidenced (only admin manager shows an empty state). Also, the backend returns PhotoMeta with an ExternalBlob reference rather than explicit photo bytes fetch for frontend needs (see REQ-6).",
+      "evidence": [
+        "frontend/src/components/GalleryGrid.tsx",
+        "frontend/src/components/ImageLightbox.tsx",
+        "frontend/src/components/AdminPhotoManager.tsx",
+        "frontend/src/App.tsx (truncated)",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Admin allowlist configurable in backend code (initially include a placeholder principal), and backend rejects upload/delete from non-admin principals.",
+      "reason": "Backend checks admin permission before save/delete, but no configurable allowlist/placeholder principal is shown in backend/main.mo. Access control is initialized but the actual allowlist configuration is not evidenced in the diff summary.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Store gallery photo data in canister with limits and metadata (id, contentType, createdAt); provide methods to list metadata and fetch photo bytes by id; enforce max upload size with clear errors; persist across upgrades via stable storage patterns.",
+      "reason": "Backend stores photos in in-memory Map without any stable storage pattern, has no upload-size enforcement, and does not expose a method that fetches raw photo bytes by id (it returns PhotoMeta with an ExternalBlob reference).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generated images exist under frontend/public/assets/generated and are referenced by the UI (logo in header, hero banner in hero section).",
+      "reason": "UI references the logo path, but the diff does not show the required generated image files being added under frontend/public/assets/generated, and the hero banner usage is not evidenced in the provided excerpt.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile management APIs (get/save caller profile, view other profiles) with user permissions.",
+      "reason": "BuildRequest focuses on marketing site + gallery upload; user profile functionality is not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Secret-token based access control initialization via URL parameter (\"caffeineAdminToken\") and actor method _initializeAccessControlWithSecret.",
+      "reason": "BuildRequest requires admin allowlist by Internet Identity principal; it does not request secret-token initialization or URL token handling.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts"
+      ]
+    },
+    {
+      "description": "Use of external blob storage abstraction (ExternalBlob direct URL, blob-storage mixins) rather than explicit canister byte storage/fetch APIs.",
+      "reason": "BuildRequest specifies storing photo data in the Motoko canister and exposing methods to fetch bytes by id; external blob/direct URL approach is not requested and may not satisfy the stated interface constraints.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/GalleryGrid.tsx",
+        "frontend/src/components/AdminPhotoManager.tsx",
+        "frontend/src/components/PhotoUploader.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AdminPhotoManager.tsx",
+    "frontend/src/components/GalleryGrid.tsx",
+    "frontend/src/components/ImageLightbox.tsx",
+    "frontend/src/components/PhotoUploader.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,2 +1,3 @@
-# om-steel-fabrication-and-facade
-Exported from Caffeine project: Om Steel Fabrication and Facade
+## Om Steel Fabrication and Facade
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

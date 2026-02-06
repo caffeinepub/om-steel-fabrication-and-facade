@@ -1,0 +1,10 @@
+{
+  "frontend/src/App.tsx": "Main application component featuring a complete marketing website with header navigation, hero section with generated assets, services showcase, photo gallery with admin management, contact information, and footer.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including fetching photos, saving/deleting photos, and checking user roles with proper cache invalidation.",
+  "frontend/src/components/GalleryGrid.tsx": "Responsive grid component that displays gallery photos using ExternalBlob direct URLs with hover effects and click handlers for lightbox view.",
+  "frontend/src/components/ImageLightbox.tsx": "Modal lightbox component for viewing full-size images with keyboard escape support and click-outside-to-close functionality.",
+  "frontend/src/components/AdminPhotoManager.tsx": "Admin-only interface for managing gallery photos with upload toggle, photo grid display, and delete functionality with confirmation.",
+  "frontend/src/components/PhotoUploader.tsx": "Photo upload component with file validation, preview, progress tracking using ExternalBlob.withUploadProgress, and error handling.",
+  "frontend/src/index.css": "Global styles with industrial-themed OKLCH color system featuring dark charcoal/graphite base colors with warm copper accent, supporting both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom color tokens, Inter font family, and maintaining existing shadcn/ui structure."
+}

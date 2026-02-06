@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Business website for \"Om Steel Fabrication and Facade\" (Since 1985) showcasing services and contact info, with functionality to upload and display photos of completed work.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal industrial wordmark logo in black/charcoal with an accent color (om-steel-logo.dim_512x512.png)\n- Wide hero banner featuring an abstract steel/architecture texture with space for text overlay, dark/neutral palette (om-steel-hero.dim_1600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-marketing-website-for-the-business-name-om-steel-fabrication-and-facade-with-the-tagline-since-1985-and-an-overview-section-stating-the-company-specializes-in-exterior-designing-and-architectural-works",
+      "title": "Create a responsive marketing website for the business name \"Om Steel Fabrication and Facade\" with the tagline \"Since 1985\" and an overview section stating the company specializes in exterior designing and architectural works.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-services-section-that-lists-the-provided-services-acp-cladding-hpl-cladding-exterior-elevation-designing-pergola-designing-fabrication-and-steel-ms-fabrication-work-including-gates-grills-railings-rolling-shutters-metro-sheets-fiber-sheds-pvd-coating-cnc-design-and-deco-coating",
+      "title": "Add a Services section that lists the provided services: ACP Cladding, HPL Cladding, Exterior Elevation Designing, Pergola Designing & Fabrication, and Steel & MS fabrication work including Gates, Grills, Railings, Rolling Shutters, Metro Sheets, Fiber Sheds, PVD coating, CNC design, and Deco coating.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-page-containing-contact-name-shashi-gupta-phone-number-8810306329-and-address-c-209-double-storey-tagore-garden-extn-near-gaonwala-chowk-new-delhi-110027",
+      "title": "Add a Contact section/page containing: contact name \"Shashi Gupta\", phone number \"8810306329\", and address \"C-209, Double Storey, Tagore Garden Extn, Near Gaonwala Chowk, New Delhi – 110027\".",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-public-portfolio-gallery-section-that-displays-uploaded-work-photos-in-a-responsive-grid-with-the-ability-to-open-a-larger-view-of-an-image",
+      "title": "Implement a public Portfolio/Gallery section that displays uploaded work photos in a responsive grid, with the ability to open a larger view of an image.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-protected-owner-only-photo-upload-interface-that-allows-adding-photos-of-completed-work-to-the-gallery-and-restrict-upload-delete-actions-to-an-admin-allowlist-by-internet-identity-principal",
+      "title": "Provide a protected owner-only photo upload interface that allows adding photos of completed work to the gallery, and restrict upload/delete actions to an admin allowlist (by Internet Identity principal).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-premium-visual-theme-suitable-for-a-steel-fabrication-exterior-design-business-not-using-blue-purple-as-primary-colors-including-consistent-typography-spacing-and-a-distinct-hero-section-design",
+      "title": "Apply a coherent, premium visual theme suitable for a steel fabrication/exterior design business (not using blue/purple as primary colors), including consistent typography, spacing, and a distinct hero section design.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-brand-images-as-frontend-assets-and-use-them-in-the-ui-served-from-frontend-public-assets-generated",
+      "title": "Generate and include required static brand images as frontend assets and use them in the UI (served from frontend/public/assets/generated).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a business website for Om Steel Fabrication and Facade including company overview (Since 1985), specialties/services list, and branding content",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add a portfolio/gallery section to display photos of completed work",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Provide photo upload capability (admin/back-office or protected upload) so the owner can add work photos to the website",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add a contact section/page with Shashi Gupta name, phone number, and full address",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Store gallery photo data in the Motoko canister with appropriate limits and basic metadata (at minimum: id, contentType, createdAt), and expose query/call methods to list and fetch photos needed by the frontend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Om Steel Fabrication and Facade",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

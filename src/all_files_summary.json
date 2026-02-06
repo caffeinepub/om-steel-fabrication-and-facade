@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Motoko canister combining authorization and blob storage to manage user profiles and an admin‑restricted photo gallery with upload, delete, and public query endpoints.",
+  "feature_evidence.json": "Feature evidence report mapping requested features to frontend files, components used, and related test IDs.",
+  "frontend-file-summaries.txt": "Contains generated summaries describing the functionality of key frontend components, hooks, styles, and config files.",
+  "frontend/index.css": "Tailwind base styles defining a full OKLCH color system, theme tokens, and dark mode variants for the UI.",
+  "frontend/index.html": "Static HTML entry point defining the root div and loading the main React script.",
+  "frontend/src/App.tsx": "Main React app implementing navigation, hero, services, gallery, contact sections, and admin-only gallery management with Internet Identity auth.",
+  "frontend/src/components/AdminPhotoManager.tsx": "Admin-only panel for uploading and deleting gallery photos with confirmation and loading states.",
+  "frontend/src/components/GalleryGrid.tsx": "Responsive grid that displays gallery thumbnails using direct blob URLs and triggers lightbox viewing.",
+  "frontend/src/components/ImageLightbox.tsx": "Fullscreen modal for viewing a selected gallery image with escape-to-close and backdrop behavior.",
+  "frontend/src/components/PhotoUploader.tsx": "Image uploader component that validates files, shows previews, tracks upload progress, and saves photos via a backend mutation.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages an authenticated or anonymous backend actor, refreshing dependent queries when identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context, handling login, stored identities, and status tracking.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching, saving, and deleting photos and checking user roles using the backend actor.",
+  "frontend/src/index.css": "Tailwind base styles and theme variables defining a light and dark industrial color palette.",
+  "frontend/src/main.tsx": "App entry point that sets up React Query and Internet Identity providers before rendering the app.",
+  "frontend/src/utils/urlParams.ts": "Utilities for reading, storing, and clearing URL and session parameters, including hash-based routing support.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme colors, typography, animations, and container settings with custom variables.",
+  "project_state.json": "Stores the project’s current version, website purpose, required images, and a list of implemented features. Includes contact details, services, gallery requirements, and admin upload rules."
+}
